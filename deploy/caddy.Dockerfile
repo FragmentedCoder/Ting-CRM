@@ -11,7 +11,7 @@ RUN npm run build
 # 0.62 for CVE-2026-78669 and CVE-2026-78661, go-jose 4.1.6 for CVE-2026-116587);
 # the image scan in CI keeps watch. Go checks every module against its checksum
 # database.
-FROM golang:1.27.4-alpine AS caddy
+FROM golang:1.27.5-alpine AS caddy
 RUN go install github.com/caddyserver/xcaddy/cmd/xcaddy@v0.4.7 \
  && xcaddy build v2.11.9 --output /usr/bin/caddy \
       --with github.com/caddy-dns/cloudflare@v0.2.4 \
